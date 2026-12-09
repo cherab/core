@@ -1,7 +1,7 @@
 Project Changelog
 =================
 
-Release 1.6.1 (unreleased)
+Release 1.6.1 (9th Dec 2026)
 --------------------------
 
 Bug fixes:
