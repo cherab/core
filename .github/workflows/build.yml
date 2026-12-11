@@ -73,7 +73,7 @@ jobs:
           # source on older manylinux with newer Python. An old version is fine.
           CIBW_ENVIRONMENT: 'PIP_PREFER_BINARY=1'
 
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           name: dist-wheel-${{ matrix.target.platform }}-${{ matrix.python }}
           path: ./wheelhouse/*.whl
@@ -82,14 +82,14 @@ jobs:
     name: Make SDist
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v6
+      - uses: actions/checkout@v7
         with:
           persist-credentials: false
 
       - name: Build sdist
         run: pipx run build --sdist
 
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           name: dist-sdist
           path: dist/*.tar.gz
@@ -103,13 +103,13 @@ jobs:
     runs-on: ubuntu-latest
     needs: [build_wheels, make_sdist]
     steps:
-      - uses: actions/download-artifact@v5
+      - uses: actions/download-artifact@v8
         with:
           pattern: dist-*
           path: dist
           merge-multiple: true
 
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           name: artifacts
           path: dist/*
