@@ -1,3 +1,52 @@
 [build-system]
-requires = ["setuptools>=62.3", "numpy", "cython~=3.1", "raysect==0.9.1.*"]
-build-backend="setuptools.build_meta"
+requires = ["meson-python", "meson>=1.4", "numpy~=2.0", "cython~=3.1", "raysect==0.9.1.*"]
+build-backend="mesonpy"
+
+[project]
+name = "cherab"
+dependencies = [
+    "numpy~=2.0",
+    "scipy",
+    "matplotlib",
+    "raysect==0.9.1.*",
+]
+requires-python = ">=3.9"
+maintainers = [
+    {name = "Jack Lovell", email = "lovelljj@ornl.gov"},
+    {name = "Matej Tomes", email = "tomes@ipp.cas.cz"},
+    {name = "Koyo Munechika", email = "munechika.koyo@gmail.com"},
+    {name = "Jakub Svoboda", email = "skuba.31@gmail.com"},
+]
+description = "Cherab Spectroscopy Framework"
+readme = "README.md"
+license = "EUPL-1.1"
+license-files = ["LICENCE.txt"]
+keywords = ["synthetic diagnostics", "spectroscopy", "plasma"]
+classifiers = [
+    "Development Status :: 5 - Production/Stable",
+    "Intended Audience :: Science/Research",
+    "Intended Audience :: Education",
+    "Intended Audience :: Developers",
+    "Natural Language :: English",
+    "Operating System :: POSIX :: Linux",
+    "Programming Language :: Cython",
+    "Programming Language :: Python :: 3",
+    "Topic :: Scientific/Engineering :: Physics",
+]
+dynamic = ["version"]
+
+[project.optional-dependencies]
+docs = [
+    "cython~=3.1",
+    "myst-parser",
+    "sphinx",
+    "sphinx-rtd-theme",
+    "sphinx-tabs",
+]
+
+[project.urls]
+homepage = "https://github.com/cherab"
+source = "https://github.com/cherab/core"
+changelog = "https://github.com/cherab/core/blob/master/CHANGELOG.md"
+documentation = "https://cherab.github.io/documentation"
+issues = "https://github.com/cherab/core/issues"

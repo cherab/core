@@ -1,28 +1,25 @@
-target_path = 'cherab/core/math/caching'
+py_files = files('__init__.py', 'utility.py')
+pxd_files = files('__init__.pxd', 'caching1d.pxd', 'caching2d.pxd', 'caching3d.pxd')
+pyx_files = files('caching1d.pyx', 'caching2d.pyx', 'caching3d.pyx')
+data_files = files()
 
-# source files
-py_files = ['__init__.py', 'utility.py']
-pyx_files = ['caching1d.pyx', 'caching2d.pyx', 'caching3d.pyx']
-pxd_files = ['__init__.pxd', 'caching1d.pxd', 'caching2d.pxd', 'caching3d.pxd']
-data_files = []
+# Preserve source hierarchy in installed location.
+install_subdir = fs.parent(files('meson.build'))
 
-# compile cython
-foreach pyx_file: pyx_files
+foreach pyx_file : pyx_files
     py.extension_module(
-        fs.replace_suffix(pyx_file, ''),
+        fs.stem(pyx_file),
         pyx_file,
         dependencies: cython_dependencies,
         install: true,
-        subdir: target_path,
+        subdir: install_subdir,
         cython_args: cython_args,
-        c_args: c_args,
     )
 endforeach
 
-# add python, pxd and data files to the build
 py.install_sources(
     py_files + pxd_files + data_files,
-    subdir: target_path
+    subdir: install_subdir,
 )
 
 subdir('tests')

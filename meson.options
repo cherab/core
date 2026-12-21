@@ -1,0 +1,3 @@
+option('annotate', type: 'boolean', value: false, description: 'Emit HTML annotated sources')
+option('profile', type: 'boolean', value: false, description: 'Enable profiling')
+option('linetrace', type: 'boolean', value: false, description: 'Enable line-by line profiling and coverage')
