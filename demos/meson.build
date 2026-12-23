@@ -1,4 +1,4 @@
-demo_files = files('#meson.build#', 'balmer_series.py', 'beam.py', 'plasma-and-beam.py')
+demo_files = files('balmer_series.py', 'beam.py', 'plasma-and-beam.py')
 
 install_subdir = fs.parent(files('meson.build'))
 # Strip leading demos directory.
