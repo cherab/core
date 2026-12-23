@@ -46,15 +46,17 @@ in "editable" mode. Clone this repository and change directory to the root of
 the repository, then run:
 
 ```
-pip install -e .
+pip install -r requirements.txt
+pip install --no-build-isolation --editable .
 ```
 
 This will cause the original installation folder to be added to the site-package
 path. Modifications to the code will therefore be visible to python next time
 the code is imported. A virtual environment or the ``--user`` flag should be
 used if you do not have administrative permission for your python installation.
-If you make any changes to Cython files you will need to run `./dev/build.sh` to
-rebuild the relevant files.
+Any changes to Cython files will cause an automatic rebuild the next time the
+module is imported, though the addition of new files (including ``meson.build``
+files) will require a new ``pip install -ne .`` invocation to pick them up.
 
 As all the Cherab packages are dependent on the ``cherab-core`` package, this
 package must be installed first. Note that other packages may have their own
@@ -70,8 +72,8 @@ By default, pip will install from wheel archives on PyPI. If a binary wheel is n
 available for your version of Python, or if you are installing in editable mode
 for development, the package will be compiled locally on your machine. Compilation
 is done in parallel by default, using all available processors, but can be
-overridden by setting the environment variable `CHERAB_NCPU` to the number of
-processors to use.
+overridden by passing ``-Ccompile-args="-j6"`` to the ``pip install`` command to
+use for example 6 processes.
 
 Governance
 ----------
