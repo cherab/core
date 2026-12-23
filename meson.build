@@ -23,7 +23,10 @@ cython_args = ['-Wextra', '-Xlegacy_implicit_noexcept=True']
 cython_args = ['-Wextra']
 
 # Out-of-tree build means Cython needs to be told to look in
-# the source tree for pxd files.
+# the source tree for pxd files, at last for namespace packages.
+# Seems the dep files aren't used properly for ns packages:
+# 'from cherab.core.math cimport ...' looks for cherab/core/math.pxd,
+# not cherab/core/math/__init__.pxd.
 source_tree = fs.parent(files('meson.build')[0].full_path())
 cython_args += [f'-I@source_tree@']
 
