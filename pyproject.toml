@@ -55,5 +55,7 @@ changelog = "https://github.com/cherab/core/blob/master/CHANGELOG.md"
 documentation = "https://cherab.github.io/documentation"
 issues = "https://github.com/cherab/core/issues"
 
-[tool.pytest]
+# [tool.pytest.ini_options] needed for Pytest <9, i.e Python <3.10.
+# Replace with [tool.pytest] once we drop Python 3.9 support.
+[tool.pytest.ini_options]
 consider_namespace_packages = true
