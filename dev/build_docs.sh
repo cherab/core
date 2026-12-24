@@ -1,13 +1,5 @@
 #!/bin/bash
 
-echo Building code...
-
-dev/build.sh
-
-echo Building docs...
-
-export PYTHONPATH=../:$PYTHONPATH
-
-cd docs
-
-make html
+echo "Building docs..."
+echo "Ensure you've done a `pip install cherab` first!"
+sphinx-build docs/source docs/build "$@"

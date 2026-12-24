@@ -29,7 +29,8 @@ compilers = ["c"]
 
 [package.host-dependencies]
 python = "*"
-setuptools = "*"
+meson-python = "*"
+meson = ">=1.4"
 cython = ">=3.1"
 numpy = "*"
 raysect = "0.9.*"
