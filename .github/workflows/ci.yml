@@ -28,6 +28,6 @@ jobs:
       with:
         python-version: ${{ matrix.python-version }}
     - name: Build and install Cherab
-      run: python -m pip install .
+      run: python -m pip install '.[test]'
     - name: Run tests
-      run: python -m unittest discover cherab -v
+      run: pytest -v --pyargs cherab

@@ -44,9 +44,16 @@ docs = [
     "sphinx-tabs",
 ]
 
+test = [
+    "pytest>=8.1",
+]
+
 [project.urls]
 homepage = "https://github.com/cherab"
 source = "https://github.com/cherab/core"
 changelog = "https://github.com/cherab/core/blob/master/CHANGELOG.md"
 documentation = "https://cherab.github.io/documentation"
 issues = "https://github.com/cherab/core/issues"
+
+[tool.pytest]
+consider_namespace_packages = true
